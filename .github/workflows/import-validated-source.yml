@@ -1,0 +1,27 @@
+name: Publish validated C186 source
+'on':
+  push:
+    branches: [stage-validated-source]
+    paths: [.github/workflows/import-validated-source.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'VanGogh7777/c186-lean'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Verify and publish the staged source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$GITHUB_SHA"
+          source_archive="$RUNNER_TEMP/validated-source.tar.gz"
+          git show "$GITHUB_SHA:validated-source.tar.gz" > "$source_archive"
+          printf '%s  %s\n' 'f996d19f04bce75cd46ab259b9e4dfd3b850cc0e8b05761beb6c53bb61967df4' "$source_archive" | sha256sum --check
+          tar -xzf "$source_archive"
+          git add --all
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated C186 proof source and manuscript'
+          git push origin HEAD:refs/heads/main
