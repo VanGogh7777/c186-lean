@@ -1,0 +1,12 @@
+C186 Pass B2 manuscript and D09 fixed-material Lean formalization
+Copyright 2026 Mark Gladden on the AbPh-owned material.
+
+The AbPh-owned Lean code and the adopted C186 Pass B2 manuscript PDF are
+available under the Apache License, Version 2.0. Mark Gladden (VanGogh7777)
+is the manuscript author and responsible maintainer. AI systems contributed
+substantially to research development, Lean proofs and venue preparation.
+
+C186Pinned/Fekete.lean preserves Sébastien Gouëzel's 2021 copyright notice
+and Apache-2.0 terms. It comes from Mathlib/Analysis/Subadditive.lean at
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The local copy moves the module
+header and changes blank lines.

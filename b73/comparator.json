@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C186PellReview.fixed_contrast_scaling",
+    "C186PellReview.first_calibration_regime",
+    "C186PellReview.unique_secondary_tilt",
+    "C186Prop4.spectral_root"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

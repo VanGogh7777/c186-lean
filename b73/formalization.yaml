@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Exact Pell-width word calibration, optimizer switch and chiral spectral law
+  description: >-
+    The original calibrated word law gives a full first-regime count face, a unique tilt switch,
+    fixed-width expected and almost-sure spectral exponents, and the fixed-contrast Pell limit.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: [82B44, 60K37, 60F05]
+sources:
+- title: Erasure-induced optimizer reversal in calibrated chiral disorder
+  authors:
+  - name: Mark Gladden
+  type: paper
+  id: sha256:bc69acffac9d21f24ffd83c4b059d5b71d516622b68cce1696d601c9c7a54b6e
+  location: C186 Pass B2, Sections 2–4, Theorem 1 and Propositions 2–4, pp. 2–6
+  relationship: formalizes
+  note: The selected results concern the original padded Pell-width experiment.
+- title: Footprint of a topological phase transition on the density of states
+  authors:
+  - name: Joris De Moor
+  - name: Christian Sadel
+  - name: Hermann Schulz-Baldes
+  type: paper
+  id: https://doi.org/10.1007/s11005-023-01719-2
+  relationship: background
+  note: Section 4.1 specializes their off-critical polymer root mechanism to the native padded-word model.
+status:
+  scope: >-
+    The selected results cover original word calibration and count realizations, the simple budget-independent
+    tilt switch, the fixed-width native spectral root including exact erasure, and the large-width signed profile
+    at fixed contrast. The finite-volume and low-energy limits are ordered before the width limit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    framework: AbPh, Phaedrus and Codex formalization
+    tool_setup: Lean 4.36.0 with pinned Mathlib
+  notes: Mark Gladden directed the research. AI systems contributed to the research and Lean verification.
+review:
+  status: agent-reviewed
+  notes: The manuscript claims are matched to the native word, retention, cycle and singular-count models.
+alignment:
+  statements:
+  - source: C186 Pass B2, Theorem 1, Section 2.3 p. 3, Eqs. (15)–(18)
+    lean: C186PellReview.fixed_contrast_scaling
+    module: Solution
+    status: proved
+  - source: C186 Pass B2, Proposition 2, Sections 3.1–3.2 pp. 3–4, Eqs. (19)–(20)
+    lean: C186PellReview.first_calibration_regime
+    module: Solution
+    status: proved
+  - source: C186 Pass B2, Proposition 3, Section 3.2 pp. 4–5, Eqs. (21)–(22)
+    lean: C186PellReview.unique_secondary_tilt
+    module: Solution
+    status: proved
+    note: Eq. (24) has supporting coverage in C186AG.Width.clipped_iff.
+  - source: C186 Pass B2, Proposition 4, Section 4 pp. 4–6, Eq. (25) and exact erasure
+    lean: C186Prop4.spectral_root
+    module: C186Prop4
+    status: proved

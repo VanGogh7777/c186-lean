@@ -1,0 +1,14 @@
+{
+  "challenge_module": "CandidateDraft",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "D09Standalone.C186Converse.native_qstar_sharp_spectral_log_cost"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

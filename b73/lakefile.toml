@@ -1,0 +1,166 @@
+name = "c186_b73_pell_scaling"
+defaultTargets = ["Solution"]
+
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "C186PellCore"
+roots = [
+  "C186X.Dual",
+  "C186X.Radial",
+  "C186X.Face",
+  "C186X.Apex",
+  "C186X.Tilt",
+  "C186X.Optimizer",
+  "C186X.Cycle",
+  "C186F.Cramer",
+  "C186F.Fibers",
+  "C186F.PatKernel",
+  "C186F.HistClosure",
+  "C186F.Symmetrize",
+  "C186F.Rows",
+  "C186F.DualClosure",
+  "C186F.Coordinates",
+  "C186F.Primary",
+  "C186F.WordOptimum",
+  "C186F.TiltWord",
+  "C186F.Channel",
+  "C186F.Walsh",
+  "C186F.NoiseModes",
+  "C186F.CycleLaw",
+  "C186F.CycleOptimum",
+  "C186F.RootTests",
+  "U8X.A01SquareCertificate",
+  "U8X.A02AdjacentSquares",
+  "U8X.C21ConsecutiveLegs",
+  "U8X.C22UnboundedWidths",
+  "U8X.B11PrimalWeights",
+  "U8X.B12StochasticRange",
+  "U8X.B13PrimalConservation",
+  "C186AG.Width",
+  "C186AG.Kernel",
+  "C186AG.Stock",
+  "C186AG.Face",
+  "C186AG.Moments",
+  "C186AG.Grid",
+  "C186AG.Sites",
+  "C186AG.ContactRows",
+  "C186AG.Dual",
+  "C186AG.Primary",
+  "C186AG.Realize",
+  "C186AG.Representation",
+  "C186AG.TiltPoly",
+  "C186AG.Fewnomial",
+  "C186AG.Jet",
+  "C186AG.Crossing",
+  "C186AG.TiltOptimum",
+  "C186AG.Regimes",
+  "C186AG.GlobalTilt",
+  "C186AH.Mark",
+  "C186AH.Transform",
+  "C186AH.Roots",
+  "C186AH.Competition",
+  "C186AH.Smooth",
+  "C186AH.Response",
+  "C186AH.Localization",
+  "C186AH.LargeWidth",
+  "C186AH.RadiusLimit",
+  "C186AH.TiltLimit",
+  "C186AI.Pairing",
+  "C186AI.Strip",
+  "C186AI.CoefficientJets",
+  "C186AI.ProfileJet",
+  "C186AI.CompactScaling",
+  "C186AI.RootControl",
+  "C186AI.SmallShift",
+  "C186AI.ConvexLimit",
+  "C186AI.FiniteAmplitude",
+  "C186AI.SignedNumerator",
+  "C186AH.Vertices",
+  "C186AH.SignedGap",
+  "C186AI.GapLimit",
+  "C186AI.Enclosure",
+  "C186AI.EndpointExp",
+  "C186AI.RootBracket",
+  "C186AI.TiltRate",
+  "C186AI.ApexScale",
+  "C186AI.Threshold",
+  "C186AH.Tangent",
+  "C186AH.Continuity",
+  "C186AH.Switch",
+  "C186AH.SmallBudget",
+  "C186AH.Contrast",
+  "C186B.Prefix",
+  "C186B.Material",
+  "C186AH.Sites",
+  "C186AH.Window",
+  "U8V.V00Base",
+  "U8V.V38StrictCoordinateGap",
+  "U8V.V39SingularEnergy",
+  "U8V.V40ActualKLower",
+  "U8V.V41ActualKUpper",
+  "C186B.Spectral",
+  "U8V.V12InverseKernel",
+  "C186B.Box",
+  "C186B.Expected",
+  "C186AH.Box",
+  "U8V.V15OrthogonalTrials",
+  "U8V.V16SpacersToRayleigh",
+  "C186L.Trap",
+  "C186L.Count",
+  "C186L.Tilt",
+  "C186L.Groups",
+  "C186L.ExpectedLower",
+  "C186T.Stationary",
+  "C186AH.Stationary",
+  "C186T.Cut",
+  "C186L.Thermal",
+  "C186L.Exponent",
+  "C186T.Limit",
+  "C186AH.IDS",
+  "C186G.Schur",
+  "C186G.Envelope",
+  "C186G.Upper",
+  "C186G.Exponent",
+  "C186Q.Rank",
+  "C186Q.Edit",
+  "C186AH.Edit",
+  "C186Q.Product",
+  "C186Q.Moment",
+  "C186Q.Concentration",
+  "C186AH.Quenched",
+  "C186AH.Packing",
+  "C186AH.Lower",
+  "C186AH.Drifts",
+  "C186AH.Thermal",
+  "C186AH.Upper",
+  "C186AH.Exponent",
+  "C186AH.QuenchedExponent",
+  "C186AH.RealizedSwitch",
+  "C186AH.FixedSwitch",
+  "C186AI.PhysicalScaling",
+  "C186PellPaper"
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "C186CountModel"
+
+[[lean_lib]]
+name = "C186AboveCap"
+
+[[lean_lib]]
+name = "C186Prop4"

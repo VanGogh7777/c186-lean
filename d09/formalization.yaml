@@ -1,0 +1,85 @@
+project:
+  name: Sharp spectral log-cost for a fixed calibrated hopping material
+  description: >-
+    For the fixed stationary calibrated material Q*, a fixed integer start
+    and a fixed hopping contrast, the actual noisy N-site open-block singular
+    count has an eventually positive annealed tail and a sharp logarithmic
+    probability cost. The theorem assumes the exact eventual fair-root clock,
+    the strict positive-drift inequality and the printed exposure and rank
+    limits, including both closed exposure endpoints.
+  authors:
+    - name: Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+    - name: Mark Gladden
+      github: VanGogh7777
+classification:
+  keywords:
+    - random hopping
+    - annealed spectral count
+    - logarithmic rare-event rate
+    - stationary correlated disorder
+  arxiv: [math.PR, math.MP]
+  msc2020: ["60F10", "47B80"]
+sources:
+  - title: Erasure-induced optimizer reversal in calibrated chiral disorder
+    authors:
+      - name: Mark Gladden
+    type: paper
+    location: >-
+      C186 Pass B2 (26 November 2026), §7, Theorem 5, p. 8,
+      Eqs. (43)–(47) and Appendix A. Included PDF paper/C186_PassB2.pdf,
+      SHA-256 bc69acffac9d21f24ffd83c4b059d5b71d516622b68cce1696d601c9c7a54b6e.
+    relationship: formalizes
+    note: The manuscript states the exact same-material annealed spectral-count rate.
+  - title: Pseudo-gaps for random hopping models
+    authors:
+      - name: Florian Dorsch
+      - name: Hermann Schulz-Baldes
+    type: paper
+    id: https://doi.org/10.1088/1751-8121/ab5e8c
+    relationship: background
+    note: Reference [6] provides low-energy spectral context for random hopping models.
+  - title: Inequalities with applications to percolation and reliability
+    authors:
+      - name: J. van den Berg
+      - name: H. Kesten
+    type: paper
+    id: https://doi.org/10.2307/3213860
+    relationship: background
+    note: Reference [10], §3, supports the conditional disjoint-occurrence bound in the converse.
+status:
+  scope: >-
+    The original fixed-Q* finite-window theorem. The Pell reversal and the
+    class-wide optimizing material bracket are separate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: D09Standalone.C186Converse.native_qstar_sharp_spectral_log_cost
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.2 Astra (Ultra)
+        - GPT-6.2 Sol
+      framework: Codex
+      tool_setup: Lean 4.36.0, pinned Mathlib and independent Lean and NanoDa comparison.
+  notes: Mark Gladden directed the research and authored the manuscript. AI systems contributed substantially to the Lean proof and packaging.
+fidelity:
+  divergences: >-
+    The guarded standalone material and marked spectral event are transported to the archived
+    native definitions by checked equalities and a whole-statement equivalence.
+review:
+  status: agent-reviewed
+  notes: Both exact local layouts passed Lean and NanoDa.
+alignment:
+  namespace: D09Standalone.C186Converse
+  statements:
+    - source: C186 Pass B2 §7, Theorem 5, p. 8, Eqs. (43)–(47), with Appendix A
+      lean: D09Standalone.C186Converse.native_qstar_sharp_spectral_log_cost
+      module: Solution
+      status: proved
+acknowledgements: Lean and Mathlib contributors, including Sébastien Gouëzel for the preserved subadditive convergence source.
