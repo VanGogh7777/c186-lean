@@ -1,0 +1,16 @@
+name: Palomar release preflight
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  prepare:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: c24b5f1d249c7ada417b13c4875b126a40b693eb
+      request_id: c186headline
+      mode: preflight
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"d09/comparator.json","formalization_metadata_path":"d09/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer","project_path":"d09"}'
